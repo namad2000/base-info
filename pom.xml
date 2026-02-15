@@ -9,33 +9,33 @@
         <version>0.0.1-SNAPSHOT</version>
     </parent>
 
-    <artifactId>location</artifactId>
+    <artifactId>base-info</artifactId>
     <packaging>pom</packaging>
 
     <modules>
-        <module>location-domain</module>
-        <module>location-application</module>
-        <module>location-infrastructure</module>
-        <module>location-presentation</module>
-        <module>location-container</module>
+        <module>base-info-domain</module>
+        <module>base-info-application</module>
+        <module>base-info-infrastructure</module>
+        <module>base-info-presentation</module>
+        <module>base-info-container</module>
     </modules>
 
     <properties>
-        <location.version>0.0.1-SNAPSHOT</location.version>
+        <base-info-.version>0.0.1-SNAPSHOT</base-info-.version>
     </properties>
 
     <dependencyManagement>
         <dependencies>
             <dependency>
                 <groupId>io.qoop</groupId>
-                <artifactId>location-domain</artifactId>
-                <version>${location.version}</version>
+                <artifactId>base-info-domain</artifactId>
+                <version>${base-info-.version}</version>
             </dependency>
 
             <dependency>
                 <groupId>io.qoop</groupId>
-                <artifactId>location-application</artifactId>
-                <version>${location.version}</version>
+                <artifactId>base-info-application</artifactId>
+                <version>${base-info-.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
