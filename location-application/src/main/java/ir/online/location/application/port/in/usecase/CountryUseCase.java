@@ -1,0 +1,32 @@
+package ir.online.location.application.port.in.usecase;
+
+import io.qoop.domain.model.PageData;
+import io.qoop.filter.bean.api.UseCaseService;
+import io.qoop.validation.api.IsValid;
+import ir.online.identity.application.port.in.model.cmd.RegisterCountryCmd;
+import ir.online.identity.application.port.in.model.result.CountryResult;
+import ir.online.identity.domain.service.CountryService;
+import ir.online.location.application.port.in.mapper.CountryMapper;
+
+@UseCaseService
+public record CountryUseCase(CountryService countryService, CountryMapper countryMapper) {
+
+    /**
+     * Register a new country.
+     */
+    public Long register(@IsValid RegisterCountryCmd registerCountryCmd) {
+        return countryService.register(
+                registerCountryCmd.getName(),
+                registerCountryCmd.getIsoCode()
+        ).getId();
+    }
+
+    /**
+     * Get all countries sorted by name.
+     */
+    public PageData<CountryResult> getAllSortedByName(Integer pageNumber, Integer pageSize) {
+        return countryMapper.toResult( countryService.getAllSortedByName(
+                pageNumber,pageSize
+        ));
+    }
+}

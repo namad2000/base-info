@@ -1,0 +1,22 @@
+package ir.online.location.infrastructure.persistence.mapper;
+
+import io.qoop.domain.model.PageData;
+import io.qoop.jpa.persistence.mapper.CommonsInfrastructureMapper;
+import io.qoop.mapper.core.CommonsMapperConfig;
+import ir.online.identity.domain.model.Country;
+import ir.online.location.infrastructure.persistence.entity.CountryEntity;
+import org.mapstruct.Mapper;
+import org.mapstruct.Named;
+import org.springframework.data.domain.Page;
+
+@Mapper(config = CommonsMapperConfig.class)
+public interface CountryMapper extends CommonsInfrastructureMapper<Country, CountryEntity> {
+
+    /* =================================================
+       _Base mapping_
+       ================================================= */
+    @Named("base")
+    Country toDomain(CountryEntity entity);
+
+    PageData<Country> toDomain(Page<CountryEntity> pageData);
+}
