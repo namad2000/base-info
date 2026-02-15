@@ -5,9 +5,9 @@ import io.qoop.domain.repository.DomainRepository;
 import ir.online.info.base.domain.model.Country;
 import ir.online.info.base.domain.model.Province;
 
-public interface ProvinceRepository extends DomainRepository<Province, Long> {
-    Boolean existById(Long id);
+import java.util.UUID;
 
+public interface ProvinceRepository extends DomainRepository<Province, UUID> {
     boolean existsByCountryAndNameAndCode(Country country, String name, String code);
 
     PageData<Province> findAllByCountry(Country country, Integer pageNumber, Integer pageSize);

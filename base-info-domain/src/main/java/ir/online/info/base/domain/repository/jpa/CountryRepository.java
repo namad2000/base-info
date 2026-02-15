@@ -5,9 +5,10 @@ import io.qoop.domain.repository.DomainRepository;
 import ir.online.info.base.domain.model.Country;
 
 import java.util.Optional;
+import java.util.UUID;
 
 
-public interface CountryRepository extends DomainRepository<Country, Long> {
+public interface CountryRepository extends DomainRepository<Country, UUID> {
 
     Optional<Country> findByName(String name);
 

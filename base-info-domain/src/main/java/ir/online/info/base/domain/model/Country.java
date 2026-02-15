@@ -6,13 +6,14 @@ import lombok.experimental.SuperBuilder;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.UUID;
 
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
-public class Country extends UpdateModel<Long> {
+public class Country extends UpdateModel<UUID> {
 
     private String name;
     private String isoCode;

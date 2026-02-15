@@ -8,6 +8,8 @@ import ir.online.info.base.domain.model.Province;
 import ir.online.info.base.domain.repository.jpa.ProvinceRepository;
 import ir.online.info.base.domain.validator.ProvinceValidator;
 
+import java.util.UUID;
+
 import static io.qoop.fault.handler.api.presentation.HttpStatus.NOT_FOUND;
 import static ir.online.info.base.domain.exception.ProvinceExceptionCode.PROVINCE_NOT_FOUND;
 
@@ -32,7 +34,7 @@ public record ProvinceService(ProvinceRepository provinceRepository, ProvinceVal
     /**
      * Get user by ID.
      */
-    public Province getById(Long id) {
+    public Province getById(UUID id) {
         return provinceRepository.findById(id)
                 .orElseThrow(() -> DomainException.of(PROVINCE_NOT_FOUND, NOT_FOUND));
     }

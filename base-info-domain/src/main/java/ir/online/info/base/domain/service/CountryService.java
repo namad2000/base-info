@@ -8,6 +8,8 @@ import ir.online.info.base.domain.model.Country;
 import ir.online.info.base.domain.repository.jpa.CountryRepository;
 import ir.online.info.base.domain.validator.CountryValidator;
 
+import java.util.UUID;
+
 import static ir.online.info.base.domain.exception.CountryExceptionCode.COUNTRY_NOT_FOUND;
 
 @DomainService
@@ -39,8 +41,12 @@ public record CountryService(CountryRepository countryRepository, CountryValidat
         return countryRepository.findAllSortedByName(pageNumber, pageSize);
     }
 
-    public Country getById(Long countryId) {
+    public Country getById(UUID countryId) {
         return countryRepository.findById(countryId)
                 .orElseThrow(() -> DomainException.of(COUNTRY_NOT_FOUND, HttpStatus.NOT_FOUND));
+    }
+
+    public Boolean existById(UUID countryId) {
+        return countryRepository.existById(countryId);
     }
 }

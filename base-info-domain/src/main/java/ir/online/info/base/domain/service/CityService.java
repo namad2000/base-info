@@ -8,6 +8,8 @@ import ir.online.info.base.domain.model.Province;
 import ir.online.info.base.domain.repository.jpa.CityRepository;
 import ir.online.info.base.domain.validator.CityValidator;
 
+import java.util.UUID;
+
 import static io.qoop.fault.handler.api.presentation.HttpStatus.NOT_FOUND;
 import static ir.online.info.base.domain.exception.CityExceptionCode.CITY_NOT_FOUND;
 
@@ -32,7 +34,7 @@ public record CityService(CityRepository cityRepository, CityValidator cityValid
     /**
      * Get user by ID.
      */
-    public City getById(Long id) {
+    public City getById(UUID id) {
         return cityRepository.findById(id)
                 .orElseThrow(() -> DomainException.of(CITY_NOT_FOUND, NOT_FOUND));
     }

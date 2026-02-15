@@ -6,9 +6,10 @@ import ir.online.info.base.domain.model.City;
 import ir.online.info.base.domain.model.Province;
 
 import java.util.Optional;
+import java.util.UUID;
 
 
-public interface CityRepository extends DomainRepository<City, Long> {
+public interface CityRepository extends DomainRepository<City, UUID> {
 
     Optional<City> findByName(String name);
 

@@ -12,4 +12,22 @@
 
     <artifactId>base-info-container</artifactId>
 
+    <properties>
+        <base-info-infrastructure.version>0.0.1-SNAPSHOT</base-info-infrastructure.version>
+        <base-info-presentation.version>0.0.1-SNAPSHOT</base-info-presentation.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.qoop</groupId>
+            <artifactId>base-info-infrastructure</artifactId>
+            <version>${base-info-infrastructure.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>io.qoop</groupId>
+            <artifactId>base-info-presentation</artifactId>
+            <version>${base-info-presentation.version}</version>
+        </dependency>
+    </dependencies>
 </project>

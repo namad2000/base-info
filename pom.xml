@@ -18,10 +18,12 @@
         <module>base-info-infrastructure</module>
         <module>base-info-presentation</module>
         <module>base-info-container</module>
+        <module>base-info-shared</module>
     </modules>
 
     <properties>
         <base-info-.version>0.0.1-SNAPSHOT</base-info-.version>
+        <base-info-shared-api.version>0.0.1-SNAPSHOT</base-info-shared-api.version>
     </properties>
 
     <dependencyManagement>
@@ -36,6 +38,12 @@
                 <groupId>io.qoop</groupId>
                 <artifactId>base-info-application</artifactId>
                 <version>${base-info-.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.qoop</groupId>
+                <artifactId>base-info-shared-api</artifactId>
+                <version>0.0.1-SNAPSHOT</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
