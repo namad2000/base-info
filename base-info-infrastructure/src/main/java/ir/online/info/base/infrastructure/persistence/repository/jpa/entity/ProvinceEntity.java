@@ -10,6 +10,7 @@ import org.hibernate.annotations.SQLDelete;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.UUID;
 
 @Entity
 @Table(name = "PROVINCES", uniqueConstraints = {
@@ -28,7 +29,7 @@ public class ProvinceEntity extends ActiveDeleteAuditingEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "ID")
-    private Long id;
+    private UUID id;
 
     @Column(name = "NAME", nullable = false)
     private String name;

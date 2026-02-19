@@ -54,7 +54,7 @@ public class CountryRepositoryAdapter implements CountryRepository {
 
     @Override
     public void delete(Country country, boolean logical) {
-        Long id = country.getId();
+        UUID id = country.getId();
         countryJpaRepository.findById(id).ifPresent(countryJpaRepository::delete);
     }
 
